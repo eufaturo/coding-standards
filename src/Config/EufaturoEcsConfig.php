@@ -26,6 +26,7 @@ use PhpCsFixer\Fixer\CastNotation\NoShortBoolCastFixer;
 use PhpCsFixer\Fixer\CastNotation\NoUnsetCastFixer;
 use PhpCsFixer\Fixer\CastNotation\ShortScalarCastFixer;
 use PhpCsFixer\Fixer\ClassNotation\ClassAttributesSeparationFixer;
+use PhpCsFixer\Fixer\ClassNotation\ClassDefinitionFixer;
 use PhpCsFixer\Fixer\ClassNotation\NoBlankLinesAfterClassOpeningFixer;
 use PhpCsFixer\Fixer\ClassNotation\NoNullPropertyInitializationFixer;
 use PhpCsFixer\Fixer\ClassNotation\OrderedInterfacesFixer;
@@ -189,6 +190,11 @@ class EufaturoEcsConfig
                 'property' => 'one',
                 'trait_import' => 'none',
             ],
+        ]);
+
+        $ecsConfig->withConfiguredRule(ClassDefinitionFixer::class, [
+            'inline_constructor_arguments' => true,
+            'space_before_parenthesis' => false,
         ]);
 
         $ecsConfig->withConfiguredRule(OrderedInterfacesFixer::class, [
